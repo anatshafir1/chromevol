@@ -166,6 +166,7 @@ public:
     //static std::string getParamName(int type);
 
 private:
+    static uint getMaxNumOfModels();
     static void initABCSimulationsParameters(BppApplication& ChromEvol, std::string gainFunc, std::string lossFunc, std::string duplFunc, std::string demiDuplFunc, std::string baseNumRFunc);
     static void initDefaultParameters();
     static void initParametersFromFile(BppApplication& ChromEvol);

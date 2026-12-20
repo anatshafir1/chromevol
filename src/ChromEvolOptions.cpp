@@ -802,18 +802,44 @@ void ChromEvolOptions::getInitialValuesForComplexParams(std::map<uint, std::pair
     }
    
 }
+/*********************************************************************** */
+uint ChromEvolOptions::getMaxNumOfModels(){
+    uint numOfGainModels = static_cast<uint>(gain_.size());
+    uint numOfLossModels = static_cast<uint>(loss_.size());
+    uint numOfDuplModels = static_cast<uint>(dupl_.size());
+    uint numOfDemiDuplModels = static_cast<uint>(demiDupl_.size());
+    uint numOfBaseNumRModels = static_cast<uint>(baseNumR_.size());
+    uint numOfBaseNumModels = static_cast<uint>(baseNum_.size());
+    uint maxNumOfModels = std::max({numOfGainModels, numOfLossModels, numOfDuplModels, numOfDemiDuplModels, numOfBaseNumRModels, numOfBaseNumModels});
+    return maxNumOfModels;
+}
 /*************************************************************************/
 void ChromEvolOptions::getInitialValuesForComplexParamsForJointTraitModel(std::map<uint, std::pair<int, std::map<int, vector<double>>>> &mapOfParams, uint numOfModels){
-    for (uint i = 1; i <= numOfModels; i++){
-        mapOfParams[i] = std::pair<int, std::map<int, std::vector<double>>>();
-        mapOfParams[i].first = baseNum_[1];
-        mapOfParams[i].second[static_cast<int>(ChromosomeSubstitutionModel::GAIN)] = gain_[1];
-        mapOfParams[i].second[static_cast<int>(ChromosomeSubstitutionModel::LOSS)] = loss_[1];
-        mapOfParams[i].second[static_cast<int>(ChromosomeSubstitutionModel::DUPL)] = dupl_[1];
-        mapOfParams[i].second[static_cast<int>(ChromosomeSubstitutionModel::DEMIDUPL)] = demiDupl_[1];
-        mapOfParams[i].second[static_cast<int>(ChromosomeSubstitutionModel::BASENUMR)] = baseNumR_[1];
+    if (getMaxNumOfModels() == numOfModels){
+        for (uint i = 1; i <= numOfModels; i++){
+            mapOfParams[i] = std::pair<int, std::map<int, std::vector<double>>>();
+            mapOfParams[i].first = baseNum_[i];
+            mapOfParams[i].second[static_cast<int>(ChromosomeSubstitutionModel::GAIN)] = gain_[i];
+            mapOfParams[i].second[static_cast<int>(ChromosomeSubstitutionModel::LOSS)] = loss_[i];
+            mapOfParams[i].second[static_cast<int>(ChromosomeSubstitutionModel::DUPL)] = dupl_[i];
+            mapOfParams[i].second[static_cast<int>(ChromosomeSubstitutionModel::DEMIDUPL)] = demiDupl_[i];
+            mapOfParams[i].second[static_cast<int>(ChromosomeSubstitutionModel::BASENUMR)] = baseNumR_[i];
+
+        }
+    }else{
+        for (uint i = 1; i <= numOfModels; i++){
+            mapOfParams[i] = std::pair<int, std::map<int, std::vector<double>>>();
+            mapOfParams[i].first = baseNum_[1];
+            mapOfParams[i].second[static_cast<int>(ChromosomeSubstitutionModel::GAIN)] = gain_[1];
+            mapOfParams[i].second[static_cast<int>(ChromosomeSubstitutionModel::LOSS)] = loss_[1];
+            mapOfParams[i].second[static_cast<int>(ChromosomeSubstitutionModel::DUPL)] = dupl_[1];
+            mapOfParams[i].second[static_cast<int>(ChromosomeSubstitutionModel::DEMIDUPL)] = demiDupl_[1];
+            mapOfParams[i].second[static_cast<int>(ChromosomeSubstitutionModel::BASENUMR)] = baseNumR_[1];
+
+        }
 
     }
+
    
 }
 // void ChromEvolOptions::initVectorOfChrNumParameters(vector<double>& paramVector){
